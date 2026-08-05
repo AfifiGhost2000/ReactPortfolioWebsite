@@ -1,0 +1,378 @@
+/* Container Styles */
+.articles-container {
+  max-width: 800px;
+  margin: 15px auto;
+  padding: 4rem 2rem;
+  color: #fff;
+  background-color: var(--secondary);
+  min-height: 100vh;
+  position: relative;
+}
+
+/* Header Styles */
+.articles-title {
+  font-size: 3rem;
+  font-weight: bold;
+  margin-bottom: 1rem;
+  color: var(--title);
+  line-height: 1.2;
+}
+
+.articles-subtitle {
+  font-size: 1.1rem;
+  color: #888;
+  margin-bottom: 4rem;
+  line-height: 1.6;
+  max-width: 600px;
+  padding-left: 0;
+}
+
+/* Timeline Container */
+.timeline {
+  position: relative;
+  --timeline-left: 0; /* Default left offset for desktop */
+  padding-left: 0;
+  margin-top: 3rem;
+  
+}
+
+/* Timeline Line (background) */
+.timeline-line {
+  position: absolute;
+  left: 0;
+  top: 0;  /* Align with first dot */
+  width: 2px;
+  height: calc(100% - 16px);
+  background-color: rgba(107, 70, 193, 0.1);
+  z-index: 0;
+}
+
+/* Timeline Progress Bar */
+.timeline-progress {
+  position: absolute;
+  left: 0;
+  top: 0;   /* Align with first dot */
+  width: 2px;
+  height: calc(100% - 16px); /* Adjust height to align with dots */
+  background-color: #6b46c1;
+  transform-origin: top;
+  z-index: 1;
+}
+
+/* Timeline Item */
+.timeline-item {
+  position: relative;
+  padding-bottom: 3rem;
+  min-height: 60px;
+}
+
+.timeline-item:last-child {
+  padding-bottom: 0;
+}
+
+/* Timeline Marker */
+.timeline-marker {
+  position: absolute;
+  top: 0;
+  left: -4px;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+/* Timeline Dot */
+.timeline-dot {
+  width: 12px;
+  height: 12px;
+  background-color: #6b46c1;
+  border-radius: 50%;
+  opacity: 0.3;
+  transform: scale(0.8);
+  transition: all 0.5s ease;
+  position: relative;
+  z-index: 2 ;
+}
+
+.timeline-dot.active {
+  opacity: 1;
+  transform: scale(1);
+  box-shadow: 0 0 10px rgba(107, 70, 193, 0.5);
+}
+
+
+
+.timeline-item:last-child .timeline-line {
+  display: none;
+}
+
+/* Timeline Content */
+.timeline-content {
+  padding-left: 2rem;
+  position: relative;
+}
+
+/* Article Date */
+.article-date {
+  font-size: 0.9rem;
+  color: #888;
+  margin-bottom: 0.5rem;
+  font-weight: 500;
+}
+
+/* Article Link Container */
+.article-link {
+  display: block;
+  text-decoration: none;
+  color: inherit;
+  padding: 1.5rem;
+  border-radius: 12px;
+  background-color: rgba(255, 255, 255, 0.03);
+  transition: all 0.3s ease;
+  border: 1px solid var(--border);
+}
+
+
+.article-link:hover {
+  background-color: rgba(255, 255, 255, 0.05);
+  transform: translateX(4px);
+  
+}
+
+/* Article Title */
+.article-title {
+  font-size: 1.5rem;
+  font-weight: 600;
+  margin-bottom: 0.75rem;
+  color: var(--title);
+  line-height: 1.3;
+}
+
+/* Article Description */
+.article-description {
+  color: #888;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+  font-size: 1rem;
+}
+
+/* Read More Link */
+.read-more {
+  color: #6b46c1;
+  font-size: 0.9rem;
+  font-weight: 500;
+  display: inline-flex;
+  align-items: center;
+  transition: all 0.3s ease;
+}
+
+.read-more:after {
+  content: "→";
+  margin-left: 4px;
+  transition: transform 0.3s ease;
+}
+
+.read-more:hover {
+  cursor: pointer;
+}
+
+.article-link:hover .read-more {
+  color: #805ad5;
+}
+
+.article-link:hover .read-more:after {
+  transform: translateX(4px);
+}
+
+.articles-controls {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 2.5rem;
+  align-items: center;
+}
+
+.articles-search {
+  flex: 1;
+  padding: 0.7rem 1rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--subtitle);
+  font-size: 1rem;
+  transition: border 0.2s;
+}
+
+.articles-search:focus {
+  border: 1.5px solid #6b46c1;
+  outline: none;
+}
+
+.articles-sort {
+  padding: 0.7rem 1.2rem;
+  border-radius: 8px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--subtitle);
+  font-size: 1rem;
+  transition: border 0.2s;
+  cursor: pointer;
+}
+
+.articles-sort:focus {
+  border: 1.5px solid #6b46c1;
+  outline: none;
+}
+
+@media (max-width: 600px) {
+  .articles-controls {
+    flex-direction: column;
+    gap: 0.7rem;
+    align-items: stretch;
+  }
+}
+
+/* Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 0 0 0 rgba(107, 70, 193, 0.4);
+  }
+  70% {
+    box-shadow: 0 0 0 10px rgba(107, 70, 193, 0);
+  }
+  100% {
+    box-shadow: 0 0 0 0 rgba(107, 70, 193, 0);
+  }
+}
+
+.timeline-dot.active:hover {
+  animation: pulse 2s infinite;
+}
+
+/* Hover Effects */
+.timeline-dot:hover {
+  transform: scale(1.2);
+}
+
+.timeline-dot.active:hover {
+  transform: scale(1.2);
+  background-color: #805ad5;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .articles-container {
+    padding: 3rem 1.5rem;
+  }
+
+  .articles-title {
+    font-size: 2.5rem;
+  }
+}
+
+@media (max-width: 768px) {
+  .articles-container {
+    padding: 2rem 1rem;
+  }
+
+  .articles-title {
+    font-size: 2rem;
+  }
+
+  .timeline {
+    --timeline-left: 1.2rem;
+  }
+
+  .timeline-dot {
+    width: 10px;
+    height: 10px;
+  }
+
+  .article-link {
+    padding: 1rem;
+  }
+
+  .article-title {
+    font-size: 1.25rem;
+  }
+
+  .article-description {
+    font-size: 0.9rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .articles-title {
+    font-size: 1.75rem;
+  }
+
+  .articles-subtitle {
+    font-size: 1rem;
+    margin-bottom: 2rem;
+  }
+
+  .timeline {
+    --timeline-left: 0.8rem;
+  }
+
+
+  .article-link {
+    padding: 0.875rem;
+  }
+}
+
+/* Print Styles */
+@media print {
+  .articles-container {
+    padding: 0;
+    background: white;
+    color: var(--primary);
+  }
+
+  .timeline-progress,
+  .timeline-dot,
+  .timeline-line {
+    display: none;
+  }
+
+  .article-link {
+    page-break-inside: avoid;
+    border: none;
+    padding: 0;
+  }
+
+  .read-more {
+    display: none;
+  }
+}
+
+/* Focus States for Accessibility */
+.article-link:focus {
+  outline: 2px solid #6b46c1;
+  outline-offset: 2px;
+}
+
+.article-link:focus:not(:focus-visible) {
+  outline: none;
+}
+
+/* Smooth Scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+/* Selection Color */
+::selection {
+  background-color: rgba(107, 70, 193, 0.3);
+  color: #fff;
+}
